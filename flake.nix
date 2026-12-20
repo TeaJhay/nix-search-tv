@@ -51,7 +51,7 @@
           '';
         };
 
-        packages.default = pkgs.buildGo125Module {
+        packages.default = pkgs.buildGoModule {
           pname = "nix-search-tv";
           version = self.rev or "unknown";
           src = self;
