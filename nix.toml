@@ -10,6 +10,7 @@ command = [
   "nix-search-tv print | grep '^nixos/' | grep -v '^nixos/ <'",
   "nix-search-tv print | grep '^nixpkgs/'",
   "nix-search-tv print | grep '^hjem-rum/'",
+  "nix-search-tv print | grep '^hjem/'",
   "nix-search-tv print | grep '^noogle/'",
   "nix-search-tv print | grep '^nur/'",
   "nix-search-tv print | grep '^darwin/'",

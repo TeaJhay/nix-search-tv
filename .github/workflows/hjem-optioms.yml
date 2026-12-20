@@ -1,0 +1,35 @@
+name: hjem options
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"   # weekly, Monday 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Build hjem options.json
+        run: |
+          nix build --impure --file ci/hjem-options.nix -o result-hjem
+          cp -L result-hjem/share/doc/nixos/options.json hjem-options.json
+          jq 'length' hjem-options.json
+
+      - name: Publish hjem asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view hjem-options >/dev/null 2>&1 || \
+            gh release create hjem-options --title "hjem options" \
+              --notes "Generated options.json, refreshed weekly"
+          gh release upload hjem-options hjem-options.json --clobber
