@@ -1,0 +1,19 @@
+# ~/.config/television/cable/nix.toml
+[metadata]
+name = "nix"
+description = "Search nixpkgs, NixOS, Home Manager and Hjem-Rum"
+requirements = ["nix-search-tv"]
+
+[source]
+command = [
+  "nix-search-tv print",
+  "nix-search-tv print | grep '^nixos/' | grep -v '^nixos/ <'",
+  "nix-search-tv print | grep '^nixpkgs/'",
+  "nix-search-tv print | grep '^hjem-rum/'",
+  "nix-search-tv print | grep '^noogle/'",
+  "nix-search-tv print | grep '^nur/'",
+  "nix-search-tv print | grep '^darwin/'",
+]
+
+[preview]
+command = "nix-search-tv preview '{}'"
