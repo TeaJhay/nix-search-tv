@@ -16,11 +16,11 @@ import (
 	"github.com/3timeslazy/nix-search-tv/indexes/readutil"
 )
 
-// optionsURL must point at an options.json produced by nixosOptionsDoc
-// (see hjem-rum-options.nix). Host it e.g. as a GitHub release asset.
-const optionsURL = "https://github.com/TeaJhay/nix-search-tv/releases/latest/download/hjem-rum-options.json"
-
-const sourceBase = "https://github.com/snugnug/hjem-rum/blob/main/"
+const (
+	htmlURL    = "https://snugnug.github.io/hjem-rum"
+	optionsURL = "https://github.com/TeaJhay/nix-search-tv/releases/download/hjem-rum-options/hjem-rum-options.json"
+	sourceBase = "https://github.com/snugnug/hjem-rum/blob/main/"
+)
 
 var (
 	userPrefix = regexp.MustCompile(`^<[^>]+>\.`)
@@ -94,14 +94,14 @@ func (Fetcher) DownloadRelease(ctx context.Context, release string) (io.ReadClos
 
 	pkgs := make(map[string]Package, len(raw))
 	for name, opt := range raw {
-		// Hjem defines these under hjem.users.<name>, so the keys come out
-		// as "<username>.rum...". Strip the prefix: the real option is
-		// "rum...", and "<" / ">" also break shell quoting in previews.
+		// Hjem defines these under hjem.users.<name>, so keys come out as
+		// "<username>.rum...". Strip the prefix: the real option is "rum...",
+		// and "<" / ">" also break shell quoting in previews.
 		name = userPrefix.ReplaceAllString(name, "")
 
-		declaredBy := ""
-		if len(opt.Declarations) > 0 {
-			declaredBy = sourceBase + storePath.ReplaceAllString(opt.Declarations[0], "")
+		var declaredBy []string
+		for _, d := range opt.Declarations {
+			declaredBy = append(declaredBy, sourceBase+storePath.ReplaceAllString(d, ""))
 		}
 
 		pkgs[name] = Package{

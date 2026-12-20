@@ -20,7 +20,6 @@ func (pkg *Package) GetSource() string {
 	if len(pkg.DeclaredBy) == 1 {
 		return pkg.DeclaredBy[0]
 	}
-
 	return fmt.Sprintf(
 		"%s#opt-%s",
 

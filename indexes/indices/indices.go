@@ -11,14 +11,14 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/teajhay/nix-search-tv/indexer"
-	"github.com/teajhay/nix-search-tv/indexes/darwin"
-	"github.com/teajhay/nix-search-tv/indexes/homemanager"
-	"github.com/teajhay/nix-search-tv/indexes/nixos"
-	"github.com/teajhay/nix-search-tv/indexes/nixpkgs"
-	"github.com/teajhay/nix-search-tv/indexes/noogle"
-	"github.com/teajhay/nix-search-tv/indexes/nur"
-	"github.com/teajhay/nix-search-tv/indexes/hjemrum"
+	"github.com/3timeslazy/nix-search-tv/indexer"
+	"github.com/3timeslazy/nix-search-tv/indexes/darwin"
+	"github.com/3timeslazy/nix-search-tv/indexes/hjemrum"
+	"github.com/3timeslazy/nix-search-tv/indexes/homemanager"
+	"github.com/3timeslazy/nix-search-tv/indexes/nixos"
+	"github.com/3timeslazy/nix-search-tv/indexes/nixpkgs"
+	"github.com/3timeslazy/nix-search-tv/indexes/noogle"
+	"github.com/3timeslazy/nix-search-tv/indexes/nur"
 )
 
 type Pkg interface {
@@ -44,7 +44,7 @@ var BuiltinIndexes = map[string]bool{
 	NixOS:       true,
 	Darwin:      true,
 	Noogle:      true,
-	HjemRum:    true,
+	HjemRum:     true,
 }
 
 var newPkgs = map[string]func() Pkg{
@@ -54,7 +54,7 @@ var newPkgs = map[string]func() Pkg{
 	NixOS:       func() Pkg { return &nixos.Package{} },
 	Darwin:      func() Pkg { return &darwin.Package{} },
 	Noogle:      func() Pkg { return &noogle.Package{} },
-	HjemRum:      func() Pkg { return &hjemrum.Package{} },
+	HjemRum:     func() Pkg { return &hjemrum.Package{} },
 }
 
 var fetchers = map[string]indexer.Fetcher{
@@ -64,7 +64,7 @@ var fetchers = map[string]indexer.Fetcher{
 	NixOS:       &nixos.Fetcher{},
 	Darwin:      &darwin.Fetcher{},
 	Noogle:      &noogle.Fetcher{},
-	HjemRum:      &hjemrum.Fetcher{},
+	HjemRum:     &hjemrum.Fetcher{},
 }
 
 func Register(
